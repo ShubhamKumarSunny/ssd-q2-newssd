@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark-teal">
+<head>
+    <title>CS6.302 SSD | Software System Development | Monsoon 2025</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand:400,600,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:700,800,900&display=swap">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        /* --- THEME DEFINITIONS (CSS Variables) --- */
+        
+        /* Default Theme: Dark Teal & Orange */
+        :root {
+            --primary-color: #00897b; /* Teal */
+            --secondary-color: #1c313a; /* Dark Blue */
+            --accent-color: #ffb300; /* Amber/Orange */
+            --text-color: #1c313a;
+            --background-color: #f0f4f7;
+            --section-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #e0f2f1, #ffffff);
+            /* Catchier Body Gradient */
+            --body-bg-gradient: linear-gradient(to bottom right, #fceabb, #f8b500); 
+        }
+
+        /* Warm Sunset Theme (Alternate Theme) */
+        [data-theme="warm-sunset"] {
+            --primary-color: #e53935; /* Red/Maroon */
+            --secondary-color: #4a148c; /* Deep Purple */
+            --accent-color: #ff9800; /* Orange */
+            --text-color: #212529;
+            --background-color: #f3e5f5;
+            --section-bg: #fffde7;
+            --header-bg: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            /* Catchier Body Gradient */
+            --body-bg-gradient: linear-gradient(to bottom right, #ff4e50, #f9d423);
+        }
+
+        /* --- GLOBAL STYLES --- */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            background: var(--body-bg-gradient);
+            padding-top: 75px; 
+            line-height: 1.7;
+        }
+
+        h1, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--secondary-color);
+            font-weight: 900;
+        }
+
+        /* Header Section */
+        .header-section {
+            background: var(--header-bg);
+            padding: 60px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); 
+            border-bottom: 8px solid var(--primary-color);
+            border-radius: 0 0 25px 25px;
+        }
+        .header-section h1 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            letter-spacing: -1.5px;
+        }
+
+        /* Navbar Styling */
+        .navbar-custom {
+            background-color: var(--secondary-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.5s;
+        }
+        .navbar-custom .nav-link {
+            color: #fff !important;
+            font-weight: 600;
+            padding: 0.7rem 1.2rem;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .navbar-custom .nav-link:hover, .navbar-custom .nav-link.active {
+            color: var(--accent-color) !important;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        /* Section Styling */
+        .course-section {
+            background-color: var(--section-bg);
+            padding: 40px;
+            margin-bottom: 35px;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s;
+        }
+        .course-section:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-section h4 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Card and Policy Styles (Retained) */
+        .policy-card {
+            border: none;
+            border-left: 6px solid var(--accent-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .policy-card:hover {
+            border-left: 6px solid var(--primary-color);
+        }
+        .policy-card .card-title {
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        /* --- TABLE & SCHEDULE STYLES --- */
+
+        .schedule-nav {
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .schedule-nav .nav-link {
+            color: var(--secondary-color);
+            font-weight: 700;
+            border: none;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -3px;
+            transition: all 0.3s;
+        }
+        .schedule-nav .nav-link.active {
+            color: var(--primary-color);
+            background-color: transparent;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .schedule-table {
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .schedule-table thead tr {
+            background-color: var(--primary-color); 
+            color: white;
+            font-weight: 700;
+        }
+        .schedule-table th, .schedule-table td {
+            padding: 15px 10px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+            vertical-align: middle;
+            position: relative;
+        }
+        .schedule-table tbody tr:nth-child(even) {
+            background-color: #f1f1f1;
+        }
+        
+        /* --- HIGHLY ATTRACTIVE FULL ROW HOVER EFFECT --- */
+        .schedule-table tbody tr {
+             transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+             cursor: pointer;
+             /* Default border for seamless transition */
+             border-left: 0px solid transparent; 
+        }
+        .schedule-table tbody tr:hover {
+             background-color: #c8e6c9; /* Catchy, light green background on hover */
+             transform: translateY(-2px); /* Slight lift */
+             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); /* Stronger shadow */
+             /* Add a bold left border on hover */
+             border-left: 8px solid var(--primary-color);
+             z-index: 10;
+        }
+
+        /* Ensure links within the row get darker on hover for readability */
+        .schedule-table tbody tr:hover a {
+            color: var(--secondary-color) !important;
+        }
+
+        /* Custom Status Rows */
+        .row-past {
+            background-color: #f7f7f7 !important;
+            color: #6c757d !important; 
+            font-style: italic;
+        }
+        .row-past a {
+             color: #6c757d !important; 
+        }
+        .row-live {
+            background-color: var(--accent-color) !important;
+            color: var(--secondary-color) !important;
+            font-weight: 700;
+            animation: pulse-live 1.5s infinite;
+        }
+        .row-live a {
+             color: var(--secondary-color) !important; 
+        }
+        .row-upcoming {
+            background-color: #e0f7fa !important;
+            font-weight: 600;
+        }
+        .status-badge {
+            margin-left: 10px;
+        }
+
+        /* Footer */
+        .footer-section {
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 15px 15px 0 0;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .footer-section a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-section a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+        .btn-theme-link {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .btn-theme-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Animation */
+        @keyframes pulse-live {
+            0% { box-shadow: 0 0 0 0 rgba(255, 179, 0, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 179, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 179, 0, 0); }
+        }
+
+    </style>
+
+    <script>
+        // --- THEME SWITCHER LOGIC ---
+        function switchTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            localStorage.setItem('theme', themeName);
+            // Update dropdown text
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.textContent = themeName.replace(/-/g, ' ').split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+            }
+        }
+
+        // --- SCHEDULE LOGIC ---
+        function applyScheduleStatus(tableId) {
+            // NOTE: Current time is Friday, October 3, 2025 at 11:33:04 AM IST.
+            const today = new Date('2025-10-03T00:00:00'); 
+            
+            const table = document.getElementById(tableId);
+            if (!table) return;
+
+            const rows = table.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                const dateCell = row.cells[1];
+                if (!dateCell) return;
+
+                const dateText = dateCell.textContent.trim().split('(')[0].trim();
+                let scheduleDate;
+
+                const parts = dateText.split('-');
+                if (parts.length >= 3) {
+                    scheduleDate = new Date(parts[1] + ' ' + parts[0] + ' ' + parts[2]);
+                } else {
+                    scheduleDate = new Date(dateText);
+                }
+
+                if (row.innerHTML.includes('Cancelled') || isNaN(scheduleDate)) {
+                    row.classList.add('row-past'); 
+                    if (!row.cells[1].querySelector('.status-badge')) {
+                       row.cells[1].insertAdjacentHTML('beforeend', '<span class="badge bg-secondary status-badge"><i class="bi bi-x-circle-fill"></i> N/A</span>');
+                    }
+                    return; 
+                }
+
+                scheduleDate.setHours(0, 0, 0, 0);
+                
+                const timeDiff = scheduleDate.getTime() - today.getTime();
+                
+                row.classList.remove('row-past', 'row-live', 'row-upcoming');
+                
+                let statusHtml = '';
+
+                if (timeDiff === 0) {
+                    row.classList.add('row-live');
+                    statusHtml = '<span class="badge bg-danger status-badge"><i class="bi bi-fire"></i> LIVE</span>';
+                } else if (timeDiff < 0) {
+                    row.classList.add('row-past');
+                    statusHtml = '<span class="badge bg-secondary status-badge"><i class="bi bi-check-circle-fill"></i> DONE</span>';
+                } else {
+                    row.classList.add('row-upcoming');
+                    statusHtml = '<span class="badge bg-success status-badge"><i class="bi bi-clock-fill"></i> UPCOMING</span>';
+                }
+                
+                if (!row.cells[1].querySelector('.status-badge')) {
+                    row.cells[1].insertAdjacentHTML('beforeend', statusHtml);
+                }
+            });
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme') || 'dark-teal';
+            switchTheme(savedTheme);
+
+            // Set up theme switch listener
+            document.querySelectorAll('.dropdown-item[data-theme]').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    switchTheme(e.target.getAttribute('data-theme'));
+                });
+            });
+
+            // Start Time script
+            function startTime() {
+                const today = new Date();
+                document.getElementById('txt').innerHTML = today.toLocaleString('en-US', {
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', 
+                    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+                });
+                setTimeout(startTime, 1000);
+            }
+            startTime();
+
+            // Last Modified Script
+            const lastModified = new Date(document.lastModified);
+            const formattedDate = lastModified.toLocaleString('en-US', {
+                year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+            const lastUpdatedElement = document.getElementById("lastUpdated");
+            if (lastUpdatedElement) {
+                lastUpdatedElement.innerHTML = `<i class="bi bi-clock-fill"></i> Site Last Updated: ${formattedDate}`;
+            }
+
+            // Apply status logic to all tables
+            // These functions will run after the DOM is ready, ensuring tabs work and statuses are applied.
+            applyScheduleStatus('lectureScheduleTable');
+            applyScheduleStatus('labScheduleTable');
+            applyScheduleStatus('examsScheduleTable');
+
+        });
+    </script>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#home" style="font-size: 1.5rem;">CS6.302 SSD</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-info-circle-fill"></i> About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#schedules"><i class="bi bi-calendar-event-fill"></i> Schedules</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cpolicy"><i class="bi bi-file-earmark-ruled-fill"></i> Policy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#staff"><i class="bi bi-people-fill"></i> Staff</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-palette-fill"></i> Theme: <span id="themeToggle">Dark Teal</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#" data-theme="dark-teal">Dark Teal (Default)</a></li>
+                            <li><a class="dropdown-item" href="#" data-theme="warm-sunset">Warm Sunset</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4 px-lg-5" id="home">
+        
+        <header class="text-center header-section">
+            <h1 class="text-uppercase">Software System Development</h1>
+            <h3 class="h5 text-muted">Software Engineering Research Center, IIIT Hyderabad</h3>
+            <h3 class="h4" style="color: var(--secondary-color);">Monsoon 2025 Semester</h3>
+        </header>
+
+        <section id="about" class="course-section">
+            <h4><i class="bi bi-box-seam"></i> About the Course</h4>
+            <p><strong>Software System Development</strong> is a graduate-level course that equips students with a comprehensive understanding of the principles, tools, and practices involved in designing and building modern software systems. Emphasizing a **systems-oriented perspective**, the course explores foundational and contemporary topics including **Operating Systems, Computer Networks, Software Engineering methodologies, and Database Systems** (both relational and NoSQL).</p>
+            <p>Students will gain practical experience with industry-relevant tools and technologies such as **Bash scripting, SQL, NoSQL databases, HTML, CSS, JavaScript, front-end frameworks, RESTful APIs, Python, and Flask**. The course focuses on building scalable, maintainable, and secure software systems while fostering an appreciation for system integration, version control, development workflows, and deployment strategies.</p>
+            <div class="alert alert-info border-0 shadow-sm" role="alert">
+                Designed for students with a fundamental background in programming, this course bridges theory and practice, preparing them to contribute effectively to complex software development projects in both research and industry settings.
+            </div>
+        </section>
+
+        <section id="lecture" class="course-section">
+            <h4><i class="bi bi-clock-fill"></i> Lecture & Lab Hours</h4>
+            <ul class="list-group list-group-flush mb-4">
+                <li class="list-group-item list-group-item-action"><i class="bi bi-journal-bookmark text-primary me-2"></i><strong>Lecture:</strong> 8:30 AM to 9:55 AM - Tuesdays and Fridays - Hall: H-205 (29 Classes)</li> 
+                <li class="list-group-item list-group-item-action"><i class="bi bi-code-slash text-success me-2"></i><strong>Lab/Tutorial:</strong> 2:00 PM to 3:00 PM @ SH1 & 2:00 PM to 5:00 PM - Friday - Hall: SH1 (14 Sessions)</li>
+            </ul>
+            
+            <h5 class="mt-4" style="color: var(--primary-color);">Instructor Office Hours</h5>
+            <p>The instructor is available to meet all students for **15 minutes before every class**. Email <a href="mailto:saianirudh.karre@iiit.ac.in" class="text-decoration-none fw-bold" style="color: var(--accent-color);">saianirudh.karre[at]iiit.ac.in</a> for queries. TA office hours can be found <a href="#staff">here</a>.</p>
+        </section>
+
+        <section id="schedules" class="course-section">
+            <h4><i class="bi bi-list-columns"></i> Schedules & Activities</h4>
+            
+            <ul class="nav nav-pills schedule-nav" id="scheduleTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="lecture-tab" data-bs-toggle="tab" data-bs-target="#lecture-pane" type="button" role="tab" aria-controls="lecture-pane" aria-selected="true"><i class="bi bi-easel-fill me-1"></i> Lectures</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="lab-tab" data-bs-toggle="tab" data-bs-target="#lab-pane" type="button" role="tab" aria-controls="lab-pane" aria-selected="false"><i class="bi bi-tools me-1"></i> Labs</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="exams-tab" data-bs-toggle="tab" data-bs-target="#exams-pane" type="button" role="tab" aria-controls="exams-pane" aria-selected="false"><i class="bi bi-calendar-range-fill me-1"></i> Exams & Deadlines</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="scheduleTabContent">
+                
+                <div class="tab-pane fade show active" id="lecture-pane" role="tabpanel" aria-labelledby="lecture-tab" tabindex="0">
+                    <table class="schedule-table" id="lectureScheduleTable">
+                        <thead>
+                            <tr><th style="width: 5%;">#</th><th style="width: 30%;">Date & Status</th><th style="width: 45%;">Lecture Content</th><th style="width: 20%;">Material</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>01-Aug-25 (Fri)</td><td>Course Intro - Software Systems</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/SSD_Monsoon2025.pdf" target="_blank">Slides</a>][<a href="https://tinted-rumba-8c6.notion.site/Software-System-2456a6248bf68034bc14cfc44dc93062" target="_blank">Notes</a>]</td></tr>
+                            <tr><td>2</td><td>05-Aug-25 (Tue)</td><td>Relational Data</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/data.pdf" target="_blank">Slides</a>][<a href="https://tinted-rumba-8c6.notion.site/Structured-Databases-2456a6248bf6805f83e1cbf0a58761ec" target="_blank">Notes</a>]</td></tr>
+                            <tr><td>3</td><td>08-Aug-25 (Fri)</td><td>Unstructured Data - Session 1</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/NoSQLClass.pdf" target="_blank">Slides</a>][<a href="https://tinted-rumba-8c6.notion.site/Unstructured-Databases-24b6a6248bf680679b36e76c33d301c4" target="_blank">Notes</a>]</td></tr>
+                            <tr><td>4</td><td>12-Aug-25 (Tue)</td><td><span class="text-danger"><s>Unstructured Data - Session 2</s> </span><br> [Cancelled ⛈️]</td><td>[<a href="https://tinted-rumba-8c6.notion.site/Unstructured-Databases-24b6a6248bf680679b36e76c33d301c4" target="_blank">Notes</a>] [<a href="https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/ISS_Spring_2025/mongo.txt" target="_blank">Scripts</a>] </td></tr>
+                            <tr><td>5</td><td>19-Aug-25 (Tue)</td><td>Unstructured Data - Session 2</td><td>[<a href="https://tinted-rumba-8c6.notion.site/Worked-out-Examples-2546a6248bf68073a460cbfc52825dfd" target="_blank">Practice</a>][<a href="https://tinted-rumba-8c6.notion.site/Some-Concepts-2546a6248bf6806fafd0d8260507fc03?pvs=73" target="_blank">Notes</a>]</td></tr>
+                            <tr><td>6</td><td>22-Aug-25 (Fri)</td><td>Web - HTML</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/Web.pdf" target="_blank">Web-Slides</a>][<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/HTML.pdf" target="_blank">HTML-Slides</a>]<br>[<a href="https://tinted-rumba-8c6.notion.site/Web-Technology-2566a6248bf6800488d0c13a992502e4?pvs=143" target="_blank">Notes</a>][<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/html_super_demo_single_file_html.html" target="_blank">Scripts</a>]</td></tr>
+                            <tr><td>7</td><td>26-Aug-25 (Tue)</td><td>Web - CSS</td><td>[<a href="https://tinted-rumba-8c6.notion.site/CSS-2566a6248bf680dc8299c320f04a5141?pvs=74" target="_blank">Notes</a>][<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/css_super_demo_single_file_html.html" target="_blank">Scripts</a>]</td></tr>
+                            <tr><td>8</td><td>29-Aug-25 (Fri)</td><td>JavaScript - Session 1</td><td>[<a href="https://github.com/sai11101989/sai11101989.github.io/tree/main/Course/SSD_Monsoon2025/JS1" target="_blank">Scripts</a>][<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/ISS_Spring_2025/6_Class6_JavaScript.pdf" target="_blank">Slides</a>]</td></tr>
+                            <tr><td>9</td><td>02-Sep-25 (Tue)</td><td>JavaScript Session 2</td><td>[<a href="https://github.com/sai11101989/sai11101989.github.io/tree/main/Course/SSD_Monsoon2025/JS2" target="_blank">Scripts</a>][<a href="https://tinted-rumba-8c6.notion.site/JavaScript-2606a6248bf680138283f6419bd87777" target="_blank">Notes</a>]</td></tr>
+                            <tr><td>10</td><td>04-Sep-25 (Thu)</td><td><span class="text-danger"><s>JavaScript Session 3 </s> </span><br> [Cancelled 🤒]</td><td>[Scripts][Notes]</td></tr>
+                            <tr><td>11</td><td>9-Sep-25 (Tue)</td><td>JavaScript Session 3</td><td>[<a href="https://tinted-rumba-8c6.notion.site/Data-Structures-2686a6248bf680098b38d12626ad1012?pvs=74" target="_blank">Notes</a>][<a href="https://github.com/sai11101989/sai11101989.github.io/tree/main/Course/SSD_Monsoon2025/JS3" target="_blank">Scripts</a>]</td></tr>
+                            <tr><td>12</td><td>12-Sep-25 (Fri)</td><td>React JS</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/ReactJS_2025.pdf" target="_target">Slide</a>][<a href="https://www.notion.so/Asynchronous-JavaScript-26b6a6248bf68016971dd3bde3b89015" target="_blank">Notes</a>][<a href="https://github.com/sai11101989/sai11101989.github.io/tree/main/Course/SSD_Monsoon2025/JS4" target="_blank">Scripts</a>]</td></tr>
+                            <tr><td>13</td><td>26-Sep-25 (Fri)</td><td>SE Practices</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/SEPractices.pdf" target="_target">Slides</a>]</td></tr>
+                            <tr><td>14</td><td>26-Sep-25 (Fri) @ 2PM-5PM</td><td>System Design</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/SystemDesign.pdf" target="_target">Slides</a>]</td></tr>
+                            <tr><td>15</td><td>30-Sep-25 (Tue)</td><td>SHELL - Session 1</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>16</td><td>03-Oct-25 (Fri)</td><td>SHELL - Session 2</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>17</td><td>07-Oct-25 (Tue)</td><td>Python - Session 1</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>18</td><td>10-Oct-25 (Fri)</td><td>Python - Session 2</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>19</td><td>14-Oct-25 (Tue)</td><td>Python - Session 3</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>20</td><td>17-Oct-25 (Fri)</td><td>Python - Session 4</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>21</td><td>24-Oct-25 (Fri)</td><td>Python - Session 5</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>22</td><td>28-Oct-25 (Tue)</td><td>Python - Session 6</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>23</td><td>31-Oct-25 (Fri)</td><td>Python - Session 7</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>24</td><td>07-Nov-25 (Fri)</td><td>Python - Session 8</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>25</td><td>11-Nov-25 (Tue)</td><td>Python - Session 9</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>26</td><td>14-Nov-25 (Fri)</td><td>Python - Session 10</td><td>[Notes][Slides]</td></tr>
+                            <tr><td>27</td><td>18-Nov-25 (Tue)</td><td>Retrospection</td><td>[Notes][Slides]</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tab-pane fade" id="lab-pane" role="tabpanel" aria-labelledby="lab-tab" tabindex="0">
+                    <table class="schedule-table" id="labScheduleTable">
+                        <thead>
+                            <tr><th style="width: 8%;">Lab #</th><th style="width: 32%;">Schedule & Status</th><th style="width: 40%;">Topic</th><th style="width: 20%;">Notes & Activity</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>01</td><td>7-Aug-2025 (Friday)</td><td>Git Session</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/Labs/Lab01/SSD%20Tutorial%20%20-%20GIT.pdf" target="_blank">Slides</a>][<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/Labs/Lab01/SSD_GIT_LAB.pdf" target="_blank">Activity</a>]</td></tr>
+                            <tr><td>02</td><td>14-Aug-2025 (Thurday) @ 2PM-3PM</td><td>SQL Session</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/Labs/Lab01/Lab-2.pdf" target="_blank">Slides</a>][<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/Labs/Lab01/Activity%20-%20Lab%202.pdf" target="_blank">Activity</a>] </td></tr>
+                            <tr><td>03</td><td>21-Aug-2025 (Thurday) @ 2PM-3PM</td><td>NoSQL Session</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/Labs/Lab01/NoSQL%20Lab3.pdf" target="_blank">Slides</a>][<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/Labs/Lab01/Activity_lab3.pdf" target="_blank">Activity</a>] [<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/Labs/Lab01/NoSQL_Illustration.pdf" target="_blank">Example</a>]</td></tr>
+                            <tr><td>04</td><td>28-Aug-2025 (Thurday) @ 2PM-3PM</td><td>DOM</td><td>[<a href="https://github.com/sai11101989/sai11101989.github.io/tree/main/Course/SSD_Monsoon2025/DOM" target="_blank">Slides & Activity</a>]</td></tr>
+                            <tr><td>05</td><td>04-Sept-2025 (Friday) @ 2PM-5PM</td><td>JS Session </td><td>[<a href="https://github.com/sai11101989/sai11101989.github.io/tree/main/Course/SSD_Monsoon2025/JSLab" target="_blank">Slides & Activity</a>]</td></tr>
+                            <tr><td>06</td><td>18-Sept-2025 (Thursday) @ 2PM-3PM</td><td>Browser Events</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/Browser%20DOM%20Events.pdf" target="_blank">Slides</a>][<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/SSD%20-%20Events%20Activity.pdf" target="_blank">Activity</a>]</td></tr>
+                            <tr><td>07</td><td>16-Sept-2025 (Friday) @ 8:30AM-9:55AM</td><td>MERN Session - NodeJS</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/MERN.pdf">Slides</a>][<a href="https://github.com/AadityaNarain2003/Mern_Lab_1_" target="_blank">Boiler Code</a>]</td></tr>
+                            <tr><td>08</td><td>19-Sept-2025 (Friday) @ 8:30AM-9:55AM</td><td>MERN App - Session 2</td><td>[<a href="https://github.com/AadityaNarain2003/Mern_Lab_2_" target="_blank">Boiler Code</a>]</td></tr>
+                            <tr><td>09</td><td>20-Sept-2025 (Saturday) @ 2PM-5PM</td><td>MERN App - Session 3</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/MERN%20LAB%203%20-%20SLIDES.pdf" target="_blank">Slides</a>][<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/SSD_LAB___MERN.pdf" target="_blank">Activity</a>]</td></tr>
+                            <tr><td>10</td><td>3-Oct-2025 (Friday) @ 2PM to 5PM </td><td> Effort Estimation and System Design</td><td>[Activity]</td></tr>
+                            <tr><td>11</td><td>9-Oct-2025 (Thursday) @ 2PM-3PM</td><td>SHELL Session</td><td>[Slides][Activity]</td></tr>
+                            <tr><td>12</td><td>10-Oct-2025 (Friday) @ 2PM-5PM</td><td>Python Session 1</td><td>[Slides][Activity]</td></tr>
+                            <tr><td>13</td><td>17-Oct-2025 (Friday) @ 2PM-5PM</td><td>Python Session 2</td><td>[Slides][Activity]</td></tr>
+                            <tr><td>14</td><td>23-Oct-2025 (Thursday) @ 2PM-3PM</td><td>Python Session 3</td><td>[Slides][Activity]</td></tr>
+                            <tr><td>14</td><td>24-Oct-2025 (Friday) @ 2PM-5PM</td><td>Python Session 4</td><td>[Slides][Activity]</td></tr>
+                            <tr><td>15</td><td>7-Nov-2025 (Friday) @ 2PM-5PM</td><td>FASTAPI-Session 1</td><td>[Slides][Activity]</td></tr>
+                            <tr><td>16</td><td>14-Nov-2025 (Friday) @ 2PM-5PM</td><td>FASTAPI-Session 2</td><td>[Slides][Activity]</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tab-pane fade" id="exams-pane" role="tabpanel" aria-labelledby="exams-tab" tabindex="0">
+                    <table class="schedule-table" id="examsScheduleTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;">#</th>
+                                <th style="width: 25%;">Exam Type</th>
+                                <th style="width: 20%;">Announcement</th>
+                                <th style="width: 30%;">Submission Due & Status</th>
+                                <th style="width: 20%;">Material/Link</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Assignment - SQL, NoSQL</td><td> 15-Aug-2025 </td><td> 5-Sept-2025</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/Assignment_1.pdf" target="_blank">Paper</a>]</td></tr>
+                            <tr><td>2</td><td>Assignment - Web</td><td> 6-Sept-2025</td><td>5-Oct-2025</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/Assignment_2.pdf" target="_blank">Paper</a>]</td></tr>
+                            <tr><td>3</td><td>Assignment - SHELL</td><td> 5-Oct-2025</td><td>19-Oct-2025</td><td>[Paper][Key]</td></tr>
+                            <tr><td>4</td><td>Assignment - Python</td><td>20-Oct-2025</td><td>10-Nov-2025</td><td>[Paper][Key]</td></tr>
+                            <tr><td>5</td><td>SQL Practice</td><td> 5-Aug-2025</td><td>10-Aug-2025</td><td>[<a href="https://tinted-rumba-8c6.notion.site/Worked-out-Examples-2456a6248bf6800fa6cfc3e688a58ddd" target="_blank">Paper</a>]</td></tr>
+                            <tr><td>6</td><td>QUIZ 1</td><td> 29-Aug-2025 2:30 PM</td><td>29-Aug-2025 3:30 PM</td><td>[<a href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/sai11101989/sai11101989.github.io/main/Course/SSD_Monsoon2025/SSD_QUIZ1_Key.pdf" target="_blank">Paper & Key</a>]</td></tr>
+                            <tr><td>7</td><td>QUIZ 2</td><td>31-Oct-2025 2:30 PM</td><td>31-Oct-2025 3:30 PM</td><td>[Paper][Key]</td></tr>
+                            <tr><td>8</td><td>MID Exam (Hackathon)</td><td>26-Sept-2025 10:00 PM</td><td>28-Sept-2025 10:00 PM</td><td>[<a href="https://sai11101989.github.io/Course/SSD_Monsoon2025/MID.html" target="_blank">Paper</a>]</td></tr>
+                            <tr><td>9</td><td>Final Project</td><td> 1-Sept-2025</td><td>2-Dec-2025</td><td>[Paper][Key] </td></tr>
+                            <tr><td>10</td><td>Class Activity - Profile Page</td><td> 26-Aug-2025</td><td>26-Aug-2025</td><td>[<a href="https://forms.office.com/r/6kpKVY0eqP" target="_blank">Submission</a>]</td></tr>
+                            <tr><td>11</td><td>Class Activity - SHELL</td><td> 10-Oct-2025</td><td>10-Oct-2025</td><td>[Paper][Key]</td></tr>
+                            <tr><td>12</td><td>Class Activity - Python</td><td> 14-Nov-2025</td><td>14-Nov-2025</td><td>[Paper][Key]</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div> </section>
+
+
+        <section id="cpolicy" class="course-section">
+            <h4><i class="bi bi-exclamation-triangle-fill"></i> Course Policy & Grading</h4>
+            
+            <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                
+                <div class="col"><div class="card h-100 policy-card"><div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-lightbulb-fill me-2"></i> Teaching & Learning</h5>
+                    <p class="card-text">Concepts are taught through **real-life problems** to ensure deeper understanding. Notes <a href="https://tinted-rumba-8c6.notion.site/CS6-302-Software-System-Development-670da706e9514d7f9d5b1bcf3c6a1005" target="_blank">here</a>.</p>
+                </div></div></div>
+
+                <div class="col"><div class="card h-100 policy-card"><div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-shield-fill-exclamation me-2"></i> Honesty & Plagiarism</h5>
+                    <p class="card-text">**Zero Tolerance.** Cheating results in "**0**" for the deliverable. Egregious cases lead to an "**F**" grade. Help others learn, don't help them cheat.</p>
+                </div></div></div>
+                
+                <div class="col"><div class="card h-100 policy-card"><div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-calendar-x-fill me-2"></i> Deadlines & Absence</h5>
+                    <p class="card-text">**NO extensions** due to high enrollment. **NO make up activities.** Consult Academic Office for health/official exemptions.</p>
+                </div></div></div>
+
+                <div class="col"><div class="card h-100 policy-card"><div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-cpu-fill me-2"></i> Use of AI Tools</h5>
+                    <p class="card-text">Allowed (ChatGPT, Co-pilot, etc.), but **cite your usage** in the submission report. Use them as enablers, not replacements for understanding.</p>
+                </div></div></div>
+            </div>
+            
+            <h5 class="mb-3 mt-4" style="color: var(--primary-color);"><i class="bi bi-graph-up-arrow me-2"></i> Grading Distribution</h5>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <table class="table table-bordered table-striped grading-table">
+                        <thead class="table-dark" style="background-color: var(--secondary-color);">
+                            <tr><th>Deliverables</th><th>Weightage</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr class="text-center"><td>Assignment (4)</td><td>15%</td></tr>
+                            <tr class="text-center"><td>Lab Activities (14)</td><td>15%</td></tr>
+                            <tr class="text-center"><td>Practice & Class Activity (5)</td><td>10%</td></tr>
+                            <tr class="text-center"><td>QUIZ (2)</td><td>10%</td></tr>
+                            <tr class="text-center bg-warning text-dark fw-bold"><td>MID (1) - Team Hackathon</td><td>10%</td></tr>
+                            <tr class="text-center bg-info text-dark fw-bold"><td>Final Exam (Team Project)</td><td>40%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-lg-6">
+                    <h6 class="text-muted border-bottom pb-2">Evaluation Rubric Summary</h6>
+                    <p class="alert alert-light border-start border-4" style="border-color: var(--accent-color) !important;">
+                        All evaluations are weighted: **Logic (60%)**, Input (15%), Output (15%), and Submission (10%). Focus on correct logic!
+                    </p>
+                    <div class="small">
+                        <a class="btn btn-outline-secondary btn-sm" data-bs-toggle="collapse" href="#collapseRubric" role="button" aria-expanded="false" aria-controls="collapseRubric">
+                            View Detailed Rubric
+                        </a>
+                        <div class="collapse mt-3" id="collapseRubric">
+                            <table class="table table-bordered table-sm grading-table small">
+                                <thead class="table-primary">
+                                    <tr><th>Rubric</th><th>Input (15%)</th><th>Logic (60%)</th><th>Output (15%)</th><th>Submission (10%)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>**Exceptional (100%)**</td><td>All inputs work</td><td>Logic is **accurate**</td><td>All outputs returned</td><td>Submissions correct</td></tr>
+                                    <tr><td>**Acceptable (70%)**</td><td>Inputs partially working</td><td>Logic **almost correct**</td><td>Outputs partially returned</td><td>Submission partially correct</td></tr>
+                                    <tr><td>**Beginning (30%)**</td><td>At least one input works</td><td>Logic partially correct</td><td>At least one output returned</td><td>At least one part correct</td></tr>
+                                </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="staff" class="course-section">
+            <h4><i class="bi bi-person-badge-fill"></i> Course Staff</h4>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h5 class="text-primary border-bottom pb-2">Instructors</h5>
+                    <p class="mb-0"><i class="bi bi-patch-check-fill text-success me-2"></i> <a href="https://sites.google.com/view/abhishek-singh/home" target="_blank">Dr. Abhishek Singh</a></p>
+                    <p><i class="bi bi-patch-check-fill text-success me-2"></i> <a href="https://sai11101989.github.io" target="_blank">Dr. Sai Anirudh Karre</a></p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-primary border-bottom pb-2">Teaching Assistants</h5>
+                    <p class="small">Chirag Dhamija, Tejas Cavale, Divyansh Pandey, Aaditya Vardhan Narain, Kunal Kamalkishire Bhosikar, Chandrasekar S, Ashwani Raj, Hiya Bhatt</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="course-section text-center">
+            <h5 class="mb-4" style="color: var(--primary-color);">Quick Links & Resources</h5>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a class="btn btn-outline-secondary btn-theme-link" href="https://intranet.iiit.ac.in/offices/static/files/Almanac_M25_Final-Ver2.1.pdf" target="_blank"><i class="bi bi-book-fill"></i> Almanac M25</a>
+                <a class="btn btn-outline-secondary btn-theme-link" href="https://intranet.iiit.ac.in/offices/static/files/Lecture%20timetable%20for%20Monsoon_2025_V1.2.pdf" target="_blank"><i class="bi bi-calendar-day-fill"></i> Lecture Timetable</a>
+                <a class="btn btn-outline-secondary btn-theme-link" href="https://intranet.iiit.ac.in/offices/static/files/Tutorials%26LAB_Schedule_M25-V2.pdf" target="_blank"><i class="bi bi-calendar-week-fill"></i> Lab Timetable</a>
+                <a class="btn btn-outline-secondary btn-theme-link" href="https://courses.iiit.ac.in/course/view.php?id=5324" target="_blank"><i class="bi bi-box-arrow-in-up"></i> Courses Portal</a>
+            </div>
+        </section>
+
+    </div> <footer class="footer-section text-center">
+        <div class="container">
+            <p class="mb-1"><a href="#home">Back to Top <i class="bi bi-arrow-up-circle-fill"></i></a></p>
+            <div id="txt" class="mb-2 small"></div> 
+            <p id="lastUpdated" class="small"></p>
+            <p class="small mb-1 mt-3">
+                Course site hosted by github.io | Policy credits to <a href="https://faculty.iiit.ac.in/~raghu.reddy/Home.html">Dr. Raghu Reddy</a> & <a href="https://karthikvaidhyanathan.com/">Dr. Karthik Vaidhyanathan</a>
+            </p>
+            <p class="small mb-0">
+                <a href="https://serc.iiit.ac.in">Software Engineering Research Center</a>, 
+                <a href="https://iiit.ac.in">IIIT Hyderabad</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+(function() {
+    const pageName = document.title || window.location.pathname.split('/').pop();
+    
+    function logEvent(eventType, element, additionalInfo = {}) {
+        const eventData = {
+            '🕒 Timestamp': new Date().toLocaleString(),
+            '📄 Page': pageName,
+            '🎯 Event Type': eventType,
+            '🏷️ HTML Tag': element.tagName ? element.tagName.toLowerCase() : 'unknown',
+            '🆔 Element ID': element.id || 'none',
+            '🎨 CSS Classes': element.className || 'none',
+            ...additionalInfo
+        };
+        console.log('━'.repeat(60));
+        console.table(eventData);
+    }
+    
+    // Track page load
+    window.addEventListener('load', () => {
+        logEvent('PAGE_VIEW', document.body, { '📊 Info': 'Page fully loaded' });
+    });
+    
+    // Track all clicks
+    document.addEventListener('click', (e) => {
+        logEvent('CLICK', e.target, { 
+            '📍 Position': `X:${e.clientX}, Y:${e.clientY}`,
+            '🖱️ Button': e.button === 0 ? 'Left' : e.button === 2 ? 'Right' : 'Middle'
+        });
+    });
+    
+    // Track hover on interactive elements
+    document.addEventListener('mouseover', (e) => {
+        if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || 
+            e.target.onclick || e.target.className.includes('btn') || 
+            e.target.className.includes('interactive')) {
+            logEvent('HOVER', e.target);
+        }
+    });
+    
+    // Track form inputs
+    document.addEventListener('input', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') {
+            logEvent('INPUT', e.target, { '✍️ Value': e.target.value || 'empty' });
+        }
+    });
+    
+    // Track scroll events (throttled)
+    let scrollTimeout;
+    window.addEventListener('scroll', () => {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+            logEvent('SCROLL', document.documentElement, { 
+                '📏 Position': `${Math.round(window.scrollY)}px`,
+                '📊 Percentage': `${Math.round((window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100)}%`
+            });
+        }, 500);
+    });
+    
+    console.log('%c🎯 Event Tracker Active on: ' + pageName, 'background: #2563eb; color: white; padding: 5px 10px; border-radius: 3px; font-weight: bold;');
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
